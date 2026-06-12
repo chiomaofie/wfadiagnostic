@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Africa Workforce Expansion Readiness Diagnostic</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white shadow-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-600 text-white p-2 rounded font-bold tracking-wider text-sm">WA</div>
+                <span class="font-semibold text-lg tracking-tight">Workforce Africa</span>
+            </div>
+            <div class="text-xs uppercase tracking-widest text-slate-400 font-medium hidden sm:block">
+                Workforce Expansion Readiness Diagnostic
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+        
+        <div id="screen-welcome" class="diagnostic-screen bg-white rounded-xl shadow-xl border border-slate-200/60 p-8 md:p-12 space-y-6">
+            <div class="space-y-3 text-center max-w-2xl mx-auto">
+                <span class="text-xs font-semibold tracking-wider text-emerald-600 uppercase bg-emerald-50 px-3 py-1 rounded-full">Strategic Assessment</span>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Africa Workforce Expansion Readiness Diagnostic</h1>
+                <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+                    A rigorous, two-layer analytical assessment designed to evaluate your organisation's current operational readiness to hire, deploy, manage, pay, and integrate professional talent confidently across African markets.
+                </p>
+            </div>
+            
+            <hr class="border-slate-100">
+
+            <div class="grid md:grid-cols-2 gap-6 pt-2">
+                <div class="p-5 bg-slate-50 rounded-lg border border-slate-200/60 space-y-2">
+                    <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                        <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                        <span>Layer 1: Context Intake</span>
+                    </h3>
+                    <p class="text-sm text-slate-600">Captures your expansion profile, target footprint, operational structure, and timelines. This stage is non-scored but dynamically shapes narrative report recommendations.</p>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-lg border border-slate-200/60 space-y-2">
+                    <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        <span>Layer 2: Scored Assessment</span>
+                    </h3>
+                    <p class="text-sm text-slate-600">Measures data-driven execution capabilities across 5 distinct workforce maturity pillars using an executive-level diagnostic scale.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center pt-4">
+                <button id="btn-welcome-next" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-8 py-3 rounded-lg transition dynamic-btn text-base shadow-sm cursor-pointer">
+                    Begin Assessment
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-consent" class="diagnostic-screen hidden bg-white rounded-xl shadow-xl border border-slate-200/60 p-8 md:p-12 space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900">Privacy, Report and Follow-Up Consent</h2>
+            <p class="text-slate-600 leading-relaxed">
+                Before initiating the diagnostic assessment, please review and accept our corporate data processing terms to ensure compliance with cross-border data protection frameworks.
+            </p>
+            
+            <div class="p-5 bg-amber-50/60 rounded-lg border border-amber-200/70 text-sm text-slate-700 space-y-3">
+                <p class="font-medium text-amber-900">Consent Statement:</p>
+                <p class="italic leading-relaxed">
+                    By continuing, I agree that Workforce Africa may process the information I provide to generate my diagnostic report, personalise my results, contact me about my report where relevant, and keep my details for appropriate workforce expansion follow-up, insights and service communication.
+                </p>
+            </div>
+
+            <div class="flex items-start space-x-3 pt-2">
+                <input type="checkbox" id="consent-checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                <label id="label-consent" for="consent-checkbox" class="text-sm text-slate-700 font-medium select-none cursor-pointer">
+                    I agree and wish to continue <span class="text-rose-500">*</span>
+                </label>
+            </div>
+
+            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                <button class="btn-back text-sm text-slate-500 hover:text-slate-800 font-medium transition cursor-pointer">Back</button>
+                <button id="btn-consent-next" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-6 py-2.5 rounded-lg transition dynamic-btn text-sm shadow-sm cursor-pointer opacity-50 cursor-not-allowed" disabled>
+                    Proceed to Context Intake
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-layer1" class="diagnostic-screen hidden bg-white rounded-xl shadow-xl border border-slate-200/60 p-8 md:p-12 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Layer 1 of 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Africa Workforce Expansion Context Intake</h2>
+                </div>
+                <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-md font-medium self-start">Non-Scored Section</div>
+            </div>
+
+            <div id="layer1-question-container" class="space-y-6">
+                </div>
+
+            <div class="flex justify-between items-center pt-6 border-t border-slate-100">
+                <button class="btn-back text-sm text-slate-500 hover:text-slate-800 font-medium transition cursor-pointer">Back</button>
+                <div class="flex space-x-3">
+                    <button id="btn-l1-prev" class="hidden border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium px-5 py-2 rounded-lg transition text-sm cursor-pointer">Previous Question</button>
+                    <button id="btn-l1-next" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-6 py-2.5 rounded-lg transition dynamic-btn text-sm shadow-sm cursor-pointer">Next Question</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-layer2" class="diagnostic-screen hidden bg-white rounded-xl shadow-xl border border-slate-200/60 p-8 md:p-12 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider" id="l2-pillar-indicator">Pillar 1 of 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900" id="l2-pillar-title">Compliance and Sector Risk Readiness</h2>
+                </div>
+                <div class="w-full sm:w-48 bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="l2-overall-progress" class="bg-emerald-600 h-2 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div id="layer2-question-container" class="space-y-6">
+                </div>
+
+            <div class="flex justify-between items-center pt-6 border-t border-slate-100">
+                <button class="btn-back text-sm text-slate-500 hover:text-slate-800 font-medium transition cursor-pointer">Back</button>
+                <div class="flex space-x-3">
+                    <button id="btn-l2-prev" class="border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium px-5 py-2 rounded-lg transition text-sm cursor-pointer">Previous</button>
+                    <button id="btn-l2-next" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-6 py-2.5 rounded-lg transition dynamic-btn text-sm shadow-sm cursor-pointer">Next Question</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-contact" class="diagnostic-screen hidden bg-white rounded-xl shadow-xl border border-slate-200/60 p-8 md:p-12 space-y-6">
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Final Step</span>
+                <h2 class="text-2xl font-bold text-slate-900">Receive Your Africa Workforce Expansion Readiness Report</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Please provide your details so we can send your diagnostic report to your email and, where relevant, guide you on the most suitable next step for your Africa workforce expansion plans.
+                </p>
+            </div>
+
+            <form id="contact-form" class="space-y-4 pt-2">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 uppercase" for="input-name">Full Name <span class="text-rose-500">*</span></label>
+                        <input type="text" id="input-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 uppercase" for="input-org">Organisation Name <span class="text-rose-500">*</span></label>
+                        <input type="text" id="input-org" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 uppercase" for="input-email">Work Email Address <span class="text-rose-500">*</span></label>
+                        <input type="email" id="input-email" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-700 uppercase" for="input-title">Job Title / Role <span class="text-rose-500">*</span></label>
+                        <input type="text" id="input-title" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-slate-700 uppercase" for="input-location">Country / Location <span class="text-rose-500">*</span></label>
+                    <input type="text" id="input-location" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none" placeholder="e.g. United Kingdom, South Africa">
+                </div>
+
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3 mt-2">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        By submitting this form, I agree that Workforce Africa may send my diagnostic report to the email address provided and contact me with relevant insights or advisory support based on my results and stated interests.
+                    </p>
+                    <div class="flex items-center space-x-2">
+                        <input type="checkbox" id="report-consent-checkbox" required class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <label for="report-consent-checkbox" class="text-xs font-semibold text-slate-700 select-none cursor-pointer">I agree and want to receive my report</label>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button type="button" class="btn-back text-sm text-slate-500 hover:text-slate-800 font-medium transition cursor-pointer">Back</button>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-2.5 rounded-lg transition dynamic-btn text-sm shadow-sm cursor-pointer">
+                        Generate Diagnostic Report
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="screen-report" class="diagnostic-screen hidden space-y-6">
+            <div class="bg-white p-4 rounded-xl shadow border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="text-sm text-slate-600">
+                    Your assessment is complete. Review the executive-level briefing below or download the branded documentation.
+                </div>
+                <button id="btn-download-pdf" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2 rounded-lg transition text-sm flex items-center space-x-2 shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Download Branded PDF</span>
+                </button>
+            </div>
+
+            <div id="report-document-target" class="bg-white shadow-2xl rounded-xl border border-slate-300 p-8 md:p-12 space-y-12">
+                </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-auto py-4 text-center text-xs text-slate-500">
+        &copy; 2026 Workforce Africa. All rights reserved. British English Standard Architecture.
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="scoringEngine.js"></script>
+    <script src="reportGenerator.js"></script>
+    <script src="pdfGenerator.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

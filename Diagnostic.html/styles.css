@@ -1,0 +1,60 @@
+/* Core Structural and Architectural Component Modifications */
+.diagnostic-screen {
+    animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom interactive state improvements for chips and selectors */
+.chip-option {
+    transition: all 0.2s ease-in-out;
+}
+
+.chip-option:hover {
+    border-color: #1e293b;
+    background-color: #f8fafc;
+}
+
+.chip-option.selected {
+    border-color: #0f172a;
+    background-color: #f1f5f9;
+    box-shadow: inset 0 0 0 1px #0f172a;
+}
+
+/* PDF Layout & High-Fidelity Print Emulation Control Blocks */
+.pdf-page {
+    background: #ffffff;
+    box-sizing: border-box;
+    page-break-after: always;
+    break-after: page;
+}
+
+.pdf-page:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+    header, footer, #btn-download-pdf, .bg-white.p-4.rounded-xl.shadow {
+        display: none !important;
+    }
+    .pdf-page {
+        margin: 0;
+        padding: 0;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
